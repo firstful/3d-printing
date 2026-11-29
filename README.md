@@ -15,6 +15,7 @@ STL/3MF files are build artifacts.
 | `hex-ramp/` | Tileable hex-lightened ramp half |
 | `hex-ramp-clip/` | Seam clip joining two ramp halves |
 | `hex-ramp-insert/` | Screw-down anchor / registration insert |
+| `hex-ramp-tread/` | Three-hole ribbed grip insert for the ramp |
 | `i-beam-joiner/` | 6 in I-beam split and screwed together |
 | `multiboard-mm/` | MultiBoard stacked multi-material process doc |
 | `rocket-shelf/` | Rocket shelf |
