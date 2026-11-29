@@ -22,7 +22,8 @@ STL/3MF files are build artifacts.
 | `siphon-strainer/` | Threaded tubing adapter (draft) |
 
 `templates/` holds starter `.scad` files; `scripts/` holds repo maintenance
-tools. Third-party reference meshes stay out of the repo — see
+tools. Third-party reference meshes stay out of the repo — their provenance is
+indexed in [reference-models/](reference-models/README.md), see also
 [AGENTS.md](AGENTS.md).
 
 ## Conventions
