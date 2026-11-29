@@ -2,11 +2,11 @@
 $fn=40;
 
 module phone_side() {
-    import("Orig/Pixel6a-phone-case.stl");
+    import("../Orig/Pixel6a-phone-case.stl");
 }
 
 module kbd_side() {
-    import("Orig/rii.stl");
+    import("../Orig/rii.stl");
 }
 
 phone_side();

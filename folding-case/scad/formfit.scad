@@ -1,4 +1,4 @@
-phone="Orig/Pixel6a-phone-case.stl";
+phone="../Orig/Pixel6a-phone-case.stl";
 r=2;
 module outer() {
   minkowski() {

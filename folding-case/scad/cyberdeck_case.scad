@@ -6,7 +6,7 @@ W=82;  // width (X)
 H=162; // height (Y)
 T=14;  // thickness (Z)
 
-phone_import="Orig/Pixel6a-phone-case.stl";
+phone_import="../Orig/Pixel6a-phone-case.stl";
 
 module round_box(w,h,t,r=4) {
     hull() {
