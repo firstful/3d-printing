@@ -44,6 +44,9 @@ excludes=(
   --exclude '.venv/'
   --exclude '__pycache__/'
   --exclude '*.pyc'
+  # third-party reference meshes and superseded iterations stay in the working copy
+  --exclude 'Orig/'
+  --exclude 'iterations/'
   # build / slicing output
   --exclude 'build/'
   --exclude '*.gcode'

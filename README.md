@@ -3,12 +3,27 @@
 OpenSCAD-first repository for 3D-printable designs. Source of truth is `.scad`;
 STL/3MF files are build artifacts.
 
-## Layout
+## Projects
 
-```
-templates/            starter .scad files for new parts
-adaptive-highchair/   parametric adaptive high-chair project
-```
+| Project | Status / scope |
+|---|---|
+| `adaptive-highchair/` | Parametric adaptive high-chair research + drill jig |
+| `fan-adapter-80-to-72x28/` | 80 mm to 72×28 mm fan adapter |
+| `fan-adapter-to-rook/` | Fan adapter for Rook |
+| `fishtank-gantry/` | Fish tank filling gantry (concept v0.2) |
+| `folding-case/` | Pixel 6a + Rii K06 clamshell — **archived, unvalidated R&D** |
+| `hex-ramp/` | Tileable hex-lightened ramp half |
+| `hex-ramp-clip/` | Seam clip joining two ramp halves |
+| `hex-ramp-insert/` | Screw-down anchor / registration insert |
+| `i-beam-joiner/` | 6 in I-beam split and screwed together |
+| `multiboard-mm/` | MultiBoard stacked multi-material process doc |
+| `rocket-shelf/` | Rocket shelf |
+| `rocket-toniebox-holder/` | Toniebox holder |
+| `siphon-strainer/` | Threaded tubing adapter (draft) |
+
+`templates/` holds starter `.scad` files; `scripts/` holds repo maintenance
+tools. Third-party reference meshes stay out of the repo — see
+[AGENTS.md](AGENTS.md).
 
 ## Conventions
 
