@@ -125,8 +125,9 @@ module embossed_char() {
                         offset(r =  corner_round)
                             offset(r = -corner_round)
                                 scale([char_widen, 1])
-                                    text(character, size = font_size, font = font_name,
-                                         halign = "center", valign = "center");
+                                    mirror([1, 0, 0])   // horizontal mirror so it reads correctly from outside
+                                        text(character, size = font_size, font = font_name,
+                                             halign = "center", valign = "center");
         // cylindrical shell that follows the face radius
         difference() {
             cylinder(h = front_height + 2, r = outer_r + emboss_height);
