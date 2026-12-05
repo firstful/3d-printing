@@ -8,6 +8,7 @@ STL/3MF files are build artifacts.
 | Project | Status / scope |
 |---|---|
 | `adaptive-highchair/` | Parametric adaptive high-chair research + drill jig |
+| `doljanchi-ring/` | Korean doljanchi (first-birthday) ring — broad front panel, thin back band, wrapped raised Hangul |
 | `fan-adapter-80-to-72x28/` | 80 mm to 72×28 mm fan adapter |
 | `fan-adapter-to-rook/` | Fan adapter for Rook |
 | `fishtank-gantry/` | Fish tank filling gantry (concept v0.2) |
