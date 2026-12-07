@@ -19,6 +19,7 @@ STL/3MF files are build artifacts.
 | `hex-ramp-tread/` | Three-hole ribbed grip insert for the ramp |
 | `i-beam-joiner/` | 6 in I-beam split and screwed together |
 | `multiboard-mm/` | MultiBoard stacked multi-material process doc |
+| `paw-patrol-tower/` | Multi-plate single-colour tower (9 plates) + glue-up pegs |
 | `rocket-shelf/` | Rocket shelf |
 | `rocket-toniebox-holder/` | Toniebox holder |
 | `siphon-strainer/` | Threaded tubing adapter (draft) |
