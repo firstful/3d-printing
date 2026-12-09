@@ -23,7 +23,7 @@ peg_af    = hole_af - clearance;  // 15.56
 slope     = 0.130691;
 theta     = atan(slope);
 
-peg_len   = 1.6;        // peg depth into hole (constant; parallel top/bottom). Kept short so it fits thinnest columns.
+peg_len   = 2.8;        // peg depth into hole (constant; parallel top/bottom).
 hole_pitch= 22.86;      // hole spacing along z
 
 // width across ramp (X). Adjacent columns are 19.8 mm apart; 19.5 mm leaves
