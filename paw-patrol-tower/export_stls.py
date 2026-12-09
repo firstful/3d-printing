@@ -4,7 +4,7 @@ import os, pickle, numpy as np, trimesh
 from xml.etree import ElementTree as ET
 from analysis import BYNAME, load_mesh, BASE
 
-COLOR={'K30':'yellow','K31':'blue','K32':'red','K33':'red','K24':'blue','K6':'blue','K27':'blue','K26':'blue','K28':'blue'}
+COLOR={'K30':'yellow','K31':'blue','K32':'red','K33':'red','K24':'blue','K6':'blue','K27':'yellow','K26':'blue','K28':'blue'}
 OBJID={'K28':18,'K26':16,'K27':14,'K33':8,'K31':4,'K24':10,'K32':6,'K6':12,'K30':2}
 PRETTY={'K28':'Koerper28','K26':'Koerper26','K27':'Koerper27','K33':'Koerper33','K31':'Koerper31',
         'K24':'Koerper24','K32':'Koerper32','K6':'Koerper6','K30':'Koerper30'}

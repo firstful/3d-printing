@@ -12,7 +12,7 @@ from analysis import BYNAME, load_mesh, BASE
 
 WORK='build/final_pre'
 NS='{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}'
-COLOR={'K30':1,'K31':2,'K32':3,'K33':3,'K24':2,'K6':2,'K27':2,'K26':2,'K28':2}
+COLOR={'K30':1,'K31':2,'K32':3,'K33':3,'K24':2,'K6':2,'K27':1,'K26':2,'K28':2}
 OBJID={'K28':18,'K26':16,'K27':14,'K33':8,'K31':4,'K24':10,'K32':6,'K6':12,'K30':2}
 FILENAME={n:v[1] for n,v in BYNAME.items()}
 

@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<model xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" unit="millimeter" xml:lang="en-US" requiredextensions="p" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">
+ <metadata name="Application">BambuStudio-02.06.00.51</metadata>
+ <metadata name="BambuStudio:3mfVersion">1</metadata>
+ <metadata name="Copyright" />
+ <metadata name="CreationDate">2026-05-27</metadata>
+ <metadata name="Description">&amp;lt;p&amp;gt;Hier habe ich für meine Tochter ein Tonie Regal erstellt für Ihre Paw Patrol Tonies und natürlich auch für Ihre anderen.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Es ist die Paw Patrol Zentrale. Es sind insgesamt 9 Teile die zusammen gesteckt werden. Habe sie mit einem Plastik Kunststoffkleber verklebt.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Würde jede Etage erst kleben und dann nach und nach die nächste Etage drauf.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Es ist ein Ziemlich großes Projekt Vom Filament geht es waren ca. 3 Kilo nur die Zeit ist ein bisschen lang aber denke das es sich sehen lassen kann. &amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Die Augen haben zu mündest bei Ihr geleuchtet und das ist mir das wichtigste. &amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Habe noch Magnete drauf geklebt die gibt es bei Amazon: &amp;lt;a target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer ugc&amp;#34; href=&amp;#34;https://www.amazon.de/dp/B0DPMQQK9C?ref=ppx_yo2ov_dt_b_fed_asin_title&amp;#34;&amp;gt;https://www.amazon.de/dp/B0DPMQQK9C?ref=ppx_yo2ov_dt_b_fed_asin_title&amp;lt;/a&amp;gt;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Das Emblem unten habe ich runtergeladen bei Neggan muss nur auf 50% runter skaliert werden. Habe Ihn aber die Datei auch geschickt das er das fertige direkt bei sich hochladen kann. Lasst Ihn gerne ein Boost Like Bild da  Danke: &amp;lt;a target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener noreferrer ugc&amp;#34; href=&amp;#34;https://makerworld.com/de/models/820511-paw-patrol-logo#profileId-763485&amp;#34;&amp;gt;https://makerworld.com/de/models/820511-paw-patrol-logo#profileId-763485&amp;lt;/a&amp;gt;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Das Tonie Emblem habe ich selber gemacht und lade es auch noch bei mir hoch falls es jemand haben möchte.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Man kann das Regal ganz einfach an die Wand schrauben Habe 6 Löcher erstellt. Habe aber auch noch einen Ständer entworfen falls man es hin stellen möchte Lade ich natürlich auch noch hoch. &amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Natürlich muss man es auch nicht als Tonie Regal nutzen denke die Kinder Spielen auch so damit. &amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Maße sind: 48 cm breit, 67 cm hoch und 14 cm tief. ( mit Ständer ist es 29,5 cm tief )&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Hoffe es gefällt euch und ihr schickt mir Bilder Kommentare Like und natürlich würde ich mich über Boost freuen.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;nbsp;&amp;lt;/p&amp;gt;&amp;lt;boostme&amp;gt;&amp;lt;boosttitle&amp;gt;Boost Me&amp;lt;/boosttitle&amp;gt;&amp;lt;boostcontent&amp;gt;Gerne ein Boost da Lassen. Dankeschön&amp;lt;/boostcontent&amp;gt;&amp;lt;/boostme&amp;gt;</metadata>
+ <metadata name="Designer">sebastian.sahlfrank</metadata>
+ <metadata name="DesignerCover">6d6ac981780c29d6.jpg</metadata>
+ <metadata name="DesignerUserId">4030564996</metadata>
+ <metadata name="License">Standard Digital File License</metadata>
+ <metadata name="ModificationDate">2026-05-27</metadata>
+ <metadata name="Origin">original</metadata>
+ <metadata name="ProfileCover">6d6ac981780c29d6.jpg</metadata>
+ <metadata name="ProfileDescription">&amp;lt;p&amp;gt;0.2mm layer, 2 walls, 15% infill&amp;lt;/p&amp;gt;</metadata>
+ <metadata name="ProfileTitle">Paw Patrol Zentrale </metadata>
+ <metadata name="Thumbnail_Middle">/Metadata/plate_1.png</metadata>
+ <metadata name="Thumbnail_Small">/Metadata/plate_1_small.png</metadata>
+ <metadata name="Title">Paw Patrol Tonie Regal</metadata>
+ <resources>
+  <object id="2" p:UUID="00000006-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_6.model" objectid="1" p:UUID="00060000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="4" p:UUID="00000007-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_7.model" objectid="3" p:UUID="00070000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="6" p:UUID="00000008-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_8.model" objectid="5" p:UUID="00080000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="8" p:UUID="00000009-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_9.model" objectid="7" p:UUID="00090000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="10" p:UUID="00000020-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_32.model" objectid="9" p:UUID="00200000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="12" p:UUID="00000029-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_41.model" objectid="11" p:UUID="00290000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="14" p:UUID="0000002b-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_43.model" objectid="13" p:UUID="002b0000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="16" p:UUID="0000002e-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_46.model" objectid="15" p:UUID="002e0000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+  <object id="18" p:UUID="00000030-61cb-4c03-9d28-80fed5dfa1dc" type="model">
+   <components>
+    <component p:path="/3D/Objects/object_48.model" objectid="17" p:UUID="00300000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0" />
+   </components>
+  </object>
+ </resources>
+ <build p:UUID="2c7c17d8-22b5-4d84-8835-1976022ea369">
+  <item objectid="2" p:UUID="00000002-b1ec-4553-aec9-835e5b724bb4" transform="-0.99923771 -0.0390384372 -6.9388939e-18 1.08210491e-17 -9.92331326e-17 -1 0.0390384372 -0.99923771 9.9579925e-17 744.49536 161.3233 30.0049973" printable="1" />
+  <item objectid="4" p:UUID="00000004-b1ec-4553-aec9-835e5b724bb4" transform="0.454186002 0.890906884 -5.55111512e-17 -1.13928829e-16 -4.22745875e-18 -1 -0.890906884 0.454186002 9.9579925e-17 719.73798 89.70122 30.0049973" printable="1" />
+  <item objectid="6" p:UUID="00000006-b1ec-4553-aec9-835e5b724bb4" transform="-1 0 0 0 -1 0 0 0 1 131.61257 123.37946 41.9909973" printable="1" />
+  <item objectid="8" p:UUID="00000008-b1ec-4553-aec9-835e5b724bb4" transform="1 0 0 0 1 0 0 0 1 431.9764 -193.8845 41.9909973" printable="1" />
+  <item objectid="10" p:UUID="0000000a-b1ec-4553-aec9-835e5b724bb4" transform="1 0 0 0 9.9579925e-17 -1 0 1 9.9579925e-17 746.733438 -188.01426 45" printable="1" />
+  <item objectid="12" p:UUID="0000000c-b1ec-4553-aec9-835e5b724bb4" transform="1 0 0 0 9.9579925e-17 -1 0 1 9.9579925e-17 440.044936 136.59973 45" printable="1" />
+  <item objectid="14" p:UUID="0000000e-b1ec-4553-aec9-835e5b724bb4" transform="0.820218739 -0.572050017 -1.74845553e-07 0.572050017 0.820218739 -4.37928239e-09 1.45916768e-07 -9.64284321e-08 1 423.109309 -544.741616 76.0143833" printable="1" />
+  <item objectid="16" p:UUID="00000010-b1ec-4553-aec9-835e5b724bb4" transform="-2.22044605e-16 1 0 -6.66133815e-16 -1.4791142e-31 -1 -1 -2.22044605e-16 6.66133815e-16 141.221194 -485.481931 69.9999847" printable="1" />
+  <item objectid="18" p:UUID="00000012-b1ec-4553-aec9-835e5b724bb4" transform="-2.22044605e-16 1 0 -9.9579925e-17 -2.21111851e-32 -1 -1 -2.22044605e-16 9.9579925e-17 143.387696 -178.850681 70.0049896" printable="1" />
+ </build>
+<metadata name="CopyRight">[]</metadata><metadata name="ProfileUserId">4030564996</metadata><metadata name="ProfileUserName">sebastian.sahlfrank</metadata><metadata name="DesignRegion">US</metadata><metadata name="DesignModelId">US3ba7a9124d6fbd</metadata><metadata name="DesignProfileId">787617767</metadata></model>
