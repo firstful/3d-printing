@@ -1,9 +1,10 @@
 // ============================================================================
 //  hex_ramp_tread — grip/tread insert for the hex ramp
 //
-//  Three medium-fit hex pegs in one column of holes, joined by a tread bar
-//  that spans across the ramp width.  The bar carries ribs for wheel grip.
-//  Hex tops are flush with the bar's base — nothing proud except the ribs.
+//  Three medium-fit hex pegs in one column of holes, joined ONLY by sloped
+//  tread planks that span across the ramp width (open gaps between planks).
+//  No solid/base plate below the treads — the treads are the sole connection
+//  between pillars. Peg tops sit at the ramp surface; treads stand above.
 //
 //  Measured reference (ramp_half_hex.stl, 57-hole revision)
 //    hole            15.86 mm across flats, vertical through-bore
@@ -20,18 +21,20 @@ peg_af    = hole_af - clearance;  // 15.56
 slope     = 0.130691;
 theta     = atan(slope);
 
-peg_len   = 6.0;        // peg depth into the hole
+peg_len   = 2.5;        // peg depth into hole (kept short so it fits the thinnest ramp columns)
 hole_pitch= 22.86;      // hole spacing along z
 
-bar_w     = 15.0;       // bar width along x
-bar_t     = 2.5;        // bar thickness above the ramp surface
+// width across ramp (X). Adjacent columns are 19.8 mm apart; 19.5 mm leaves
+// ~0.3 mm total clearance so inserts in adjacent slots just barely don't touch.
+bar_w     = 19.5;
 span      = hole_pitch * 2;  // 45.72 mm between outer hole centres
 
-// tread ribs (perpendicular to travel, i.e. along z)
-rib_h     = 0.9;
-rib_w     = 1.4;
-rib_pitch = 3.6;
-n_ribs    = 4;
+// treads: the SOLE connection between the three pillars (no solid base plate).
+// Each tread is a sloped plank spanning the full width, with open gaps between.
+tread_h   = 2.2;        // tread thickness above the ramp surface
+tread_w   = 2.0;        // tread width along z (travel direction)
+tread_pitch = 5.715;    // centre-to-centre along z (= span/8, lands on all 3 peg centres)
+n_treads  = 9;          // covers the full span; gaps between are open
 
 $fa = 2; $fs = 0.4;
 
@@ -41,40 +44,46 @@ module hex2d(af) {
     polygon([for (k = [0:5]) [R * cos(60 * k), R * sin(60 * k)]]);
 }
 
-// hex peg: hex in XZ plane, extruded down along -Y
+// hex peg (pillar): flat bottom at -len, sloped top mating the ramp surface.
+// No flat base plate - the peg just rises to the slope; treads sit on top.
 module hex_peg(af, len) {
-    translate([0, -len, 0]) rotate([-90, 0, 0])
-        linear_extrude(height = len) hex2d(af);
+    w = af;
+    difference() {
+        translate([0, -len, 0]) rotate([-90, 0, 0])
+            linear_extrude(height = len + 10) hex2d(af);
+        // cut top to ramp slope (+0.2mm overlap into treads for clean union)
+        translate([-w, 0.2, -w])
+            linear_extrude(height = 2*w)
+            polygon([[-1,-20],[2*w+1,-20],[2*w+1, slope*(2*w+1)],[-1, slope*(-1)]]);
+    }
 }
 
-// bar profile in XY (sloped top/bottom), extruded along Z
-module bar(zlen) {
+// one sloped tread plank: spans full bar_w in X, sits on the ramp surface,
+// and extends up by tread_h. This is the only structure between pillars.
+module tread(zc) {
     w2 = bar_w / 2;
     pts = [
         [-w2, slope * -w2],
         [ w2, slope *  w2],
-        [ w2, slope *  w2 + bar_t],
-        [-w2, slope * -w2 + bar_t],
+        [ w2, slope *  w2 + tread_h],
+        [-w2, slope * -w2 + tread_h],
     ];
-    translate([0, 0, -zlen/2]) linear_extrude(height = zlen) polygon(pts);
-}
-
-// one grip rib, sitting on the sloped bar top at x = x0
-module rib(x0, zlen) {
-    y0 = slope * x0 + bar_t + rib_h/2;
-    translate([x0, y0, 0]) rotate([0, 0, theta])
-        cube([rib_w, rib_h, zlen], center = true);
+    translate([0, 0, zc - tread_w/2])
+        linear_extrude(height = tread_w) polygon(pts);
 }
 
 // -------------------------------- assembly ---------------------------------
 module part() {
-    zlen = span + hole_af + 2;  // cover the three holes with a little margin
     union() {
+        // three pillars (pegs)
         for (z = [-span/2, 0, span/2])
             translate([0, 0, z]) hex_peg(peg_af, peg_len);
-        bar(zlen);
-        for (i = [0 : n_ribs-1])
-            rib((i - (n_ribs-1)/2) * rib_pitch, zlen);
+
+        // treads are the sole connection between pillars: a row of sloped planks
+        // with open gaps between them. No continuous base plate.
+        total = (n_treads - 1) * tread_pitch;
+        for (i = [0 : n_treads-1])
+            tread(-total/2 + i * tread_pitch);
     }
 }
 

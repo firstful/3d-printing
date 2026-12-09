@@ -16,7 +16,7 @@ STL/3MF files are build artifacts.
 | `hex-ramp/` | Tileable hex-lightened ramp half |
 | `hex-ramp-clip/` | Seam clip joining two ramp halves |
 | `hex-ramp-insert/` | Screw-down anchor / registration insert |
-| `hex-ramp-tread/` | Three-hole ribbed grip insert for the ramp |
+| `hex-ramp-tread/` | Three-peg ramp grip insert: sloped tread planks only (no base plate), 19.5mm wide for adjacent-slot use |
 | `i-beam-joiner/` | 6 in I-beam split and screwed together |
 | `multiboard-mm/` | MultiBoard stacked multi-material process doc |
 | `paw-patrol-tower/` | Multi-plate single-colour tower (9 plates) + glue-up pegs |

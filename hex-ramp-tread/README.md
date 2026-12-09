@@ -1,8 +1,9 @@
 # hex-ramp-tread — grip insert for the hex ramp
 
-Three medium-fit hex pegs in one column of holes, joined by a tread bar that
-spans across the ramp width. Four ribs on the bar give the robot vacuum's wheels
-extra grip. The hex tops are flush with the bar base — only the ribs stand up.
+Three medium-fit hex pegs in one column of holes, joined **only** by sloped
+tread planks that span across the ramp width. There is no solid base plate
+under the treads — the planks are the sole connection between pillars, with
+open gaps between them.
 
 ## Fit
 
@@ -10,36 +11,48 @@ extra grip. The hex tops are flush with the bar base — only the ribs stand up.
 |---|---|
 | hole | 15.86 mm across flats, vertical through-bore |
 | peg | 15.56 mm AF → 0.15 mm/side (medium fit, same as the clip) |
-| peg depth | 6.0 mm |
+| peg depth | 2.5 mm nominal (sloped top; 1.23–3.77 mm local depth across width) |
 | holes spanned | 3 in one column, 22.86 mm apart along Z → 45.72 mm c-c |
-| bar | 15 mm wide (X), 2.5 mm thick, follows the 7.45° ramp slope |
-| ribs | 4 × 1.4 mm wide, 0.9 mm tall, 3.6 mm pitch |
+| width | 19.5 mm (X) — adjacent columns are 19.8 mm apart, leaving ~0.3 mm total clearance so adjacent inserts just barely don't touch |
+| treads | 9 × 2.0 mm wide (Z) × 2.2 mm tall planks, 5.715 mm pitch, open gaps between; sloped to match the 7.45° ramp surface |
 
-Works on any of the 57-hole columns with three holes: x = −82.8, −43.2, −3.61
-(10 holes each) or x = −63, −23.41, +16.19 (9 holes each). Use the ones with
-enough plate thickness — −43.2 and −3.61 are best.
+### Pillar length / "works in all holes?"
 
-CSG check at three example columns: ≤ 0.013 mm³ intersection (numerical noise).
+Yes. The ramp top surface is `y = 0.130691*x + 13.8003` (bottom at `y=0`), so
+plate thickness varies by column:
+
+| column x (mm) | ramp thickness (mm) | peg margin (min, mm) |
+|---:|---:|---:|
+| -82.8 | 2.98 | 0.48 |
+| -63.0 | 5.57 | 3.07 |
+| -43.2 | 8.15 | 5.65 |
+| -23.41 | 10.74 | 8.24 |
+| -3.61 | 13.33 | 10.83 |
+| +16.19 | 15.92 | 13.42 |
+
+The thinnest column (-82.8) still has ~0.48 mm clearance between the peg bottom
+and the ramp bottom. Peg depth was reduced to 2.5 mm (from 6.0 mm) specifically
+so it fits the shallowest columns.
 
 ## Print
 
-STL is exported in print orientation: peg tips flat on the bed, ribs up.
+STL is exported in print orientation: peg tips flat on the bed, treads up.
 
 | | |
 |---|---|
-| supports | none (0 support moves) |
-| mass / time | 3.89 g / 0.27 h on the hex-ramp P1S profile |
-| mesh | watertight, 1 body, 0 degenerate tris |
+| supports | none expected (open tread gaps; peg tips on bed) |
+| mesh | manifold, 1 body, 168 triangles (OpenSCAD/Manifold) |
 
 ## Rebuild
 
 ```bash
-openscad -o stl/hex_ramp_tread.stl scad/hex_ramp_tread.scad
-python tools/fitcheck.py
+openscad --backend Manifold -D 'mode="print"' -o stl/hex_ramp_tread.stl scad/hex_ramp_tread.scad
+openscad --backend Manifold -D 'mode="print"' -O export-3mf/material-type=color --export-format 3mf -o stl/hex_ramp_tread.3mf scad/hex_ramp_tread.scad
 ```
 
-Tune `bar_w`, `bar_t`, `rib_h`, `rib_pitch`, `n_ribs` for grip; `peg_len` for
-depth; `clearance` for a tighter/looser fit.
+Tune `bar_w`, `tread_h`, `tread_w`, `tread_pitch`, `n_treads` for grip/spacing;
+`peg_len` for depth (keep <= ~2.5 mm to preserve all-hole fit); `clearance` for
+a tighter/looser fit.
 
 ## Provenance
 
