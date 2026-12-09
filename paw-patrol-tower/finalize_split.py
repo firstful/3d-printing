@@ -7,7 +7,7 @@
 - keeps only holes that actually remove material from each piece
 - exports every piece as a single-colour STL (grouped by colour) + dowels
 """
-import os, shutil, pickle, numpy as np, trimesh
+import os, shutil, pickle, gc, numpy as np, trimesh
 from collections import defaultdict
 from analysis import BYNAME
 from peglib import find_pegs
@@ -126,22 +126,18 @@ def main():
         if key.startswith('s'):
             ds.append(dw)
         else:
-            base = key[:-1]
-            if (base + 'A') in kept_keys and (base + 'B') in kept_keys:
+            if (key + 'A') in kept_keys and (key + 'B') in kept_keys:
                 ds.append(dw)
     folder = os.path.join(OUT, 'dowels'); os.makedirs(folder, exist_ok=True)
     # separate dowel cylinders, laid in a row
     x = 0.0
     for cy in ds:
-        L = float(cy.extents.max())
         # orient longest axis to Z for printing
         ax = int(cy.extents.argmax())
-        T = np.eye(4)
         if ax == 0:
-            T[:3, :3] = trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0])
+            cy.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
         elif ax == 1:
-            T[:3, :3] = trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])
-        cy.apply_transform(T)
+            cy.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
         L = float(cy.extents.max())
         cy.apply_translation([x, 0, L / 2]); x += 2 * RD + 4
     combo = trimesh.util.concatenate(ds) if ds else None

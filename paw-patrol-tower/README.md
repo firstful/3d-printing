@@ -1,116 +1,94 @@
-# Paw Patrol Tower — plate &amp; colour optimised, glue-up pegs
+# Paw Patrol Tower — exact colour bisection (single-colour STLs) + dowel pegs
 
-Source: `~/Downloads/Paw_Patrol_Turm_Tonie_zum_Schrauben_Bambu.3mf`
+Source (not stored in this repo): `~/Downloads/Paw_Patrol_Turm_Tonie_zum_Schrauben_Bambu.3mf` (Bambu, multicolour/painted).
 
-## What this project is
+## What this is
 
-The original is one model split across 8 plates with per-triangle paint. One
-plate (#3) mixed two different colours, so it could not be printed as a clean
-single-colour plate without AMS colour changes on every layer. This build:
+The original is one model split across 8 plates with per-triangle paint. The painted
+colour regions are *open surface patches* on single connected solids (not separable
+bodies), so they cannot be exported as printable single-colour parts by simple splitting.
 
-* assigns **one solid colour per part** (the part's dominant visible colour),
-  strips the surface paint that can't be printed as separate geometry, so every
-  plate prints in a **single filament** with no mid-print colour switching;
-* splits the one mixed plate (the yellow base `K30` + blue `K31`) into two
-  plates, giving **9 single-colour plates**;
-* adds **4 glue-up dowels** at the two real structural joints;
-* reuses the original print orientations and plate positions, so Bambu Studio
-  opens it as a normal, sliceable multi-plate project.
+This build instead **bisects each solid by volume**: every interior point is assigned
+to the colour of its nearest painted surface region, then one watertight solid is
+extracted per colour (marching cubes). That preserves the **exact original painted
+colouring** while making every printed piece a single filament/colour. The pieces are
+then re-joined with drilled dowel holes ("cut a block, drill, dowel, glue").
 
-Accent details (eyes, badges, etc.) were painted surface patches, not
-separable solids — they are not preserved as colour here. This is the trade-off
-required to keep every plate single-colour.
+Accent regions that were only painted patches become real single-colour solids in this
+version (so colours are preserved exactly, unlike the earlier dominant-colour export).
 
-### How each part's colour was determined
+## Colour / pieces
 
-The source stores colour two ways: a per-object *base* extruder plus a
-per-triangle `paint_color`. The paint value encodes the filament as
-`extruder = value / 4` (`4`→1 yellow, `8`→2 blue, `0C`→3 red); unpainted faces
-use the object's base extruder. Because the coloured regions are open surface
-patches (verified: every per-colour triangle set has open boundary edges), a
-part cannot be split into printable single-colour solids — so each part prints
-in the colour that dominates its original preview render (measured per plate
-from `Metadata/plate_*.png`):
+Original filaments: 1 = yellow `#FFFF00`, 2 = blue `#0078BF`, 3 = red `#C52C18`, 4 = blue
+(paint value encodes extruder as value/4; unpainted faces use the object's base extruder).
 
-| Part | Original appearance | Print colour |
-|---|---|---|
-| K30 | yellow with blue accents | yellow |
-| K31 | blue with yellow accents | blue |
-| K32, K33 | solid red | red |
-| K24, K6 | blue with yellow arch | blue |
-| K26, K28 | blue with yellow/red accents | blue |
-| K27 (slide) | yellow slide on blue skirt | yellow |
+| Part | Colour pieces (vol cm³) |
+|---|---|
+| K30 (base) | yellow 170.8, blue 152.1 |
+| K31 | yellow 54.7, blue 123.6 |
+| K32 | red 1083.1 |
+| K33 | red 1104.1 |
+| K24 | yellow 19.7, blue 274.6 |
+| K6  | yellow 18.7, blue 250.2 |
+| K27 (slide) | yellow 151.5, blue 229.6 |
+| K26 | yellow 218.3, blue 756.0, red 28.9 |
+| K28 | yellow 259.7, blue 627.9, red 25.1 |
 
-## Colour / filament assignment
+**Totals:** 18 colour pieces, all watertight. Colour volumes (cm³): yellow 893.7, blue 2414.3, red 2241.3.
 
-| Filament slot | Colour | Parts |
-|---|---|---|
-| 1 | Yellow | K30 (base), K27 (slide) |
-| 2 | Blue   | K31, K24, K6, K26, K28 |
-| 3 | Red    | K32, K33, + Dowels |
+## Glue-up pegs / dowels
 
-## Plate plan (all single colour)
+Dowels connect the two structural tower joints and the colour-cut interfaces so the
+bisected pieces can be glued back together.
 
-| Plate | Part(s) | Colour | Footprint (mm) |
-|---|---|---|---|
-| 1 | K32 + Dowels | Red | 191×128 |
-| 2 | K6           | Blue | 169×158 |
-| 3 | K30          | Yellow | 251×170 |
-| 4 | K28          | Blue | 200×240 |
-| 5 | K33          | Red | 213×128 |
-| 6 | K24          | Blue | 193×158 |
-| 7 | K26          | Blue | 200×249 |
-| 8 | K27          | Yellow | 185×146 |
-| 9 | K31          | Blue | 162×118 |
+- **Structural pegs** (4): Ø4.2 mm hole, 10 mm deep each side, Ø3.8 mm × 16 mm dowel,
+  0.2 mm radial clearance. Verified by boolean volume (≥~100–294 mm³ removed per side).
+  - K28↔K26 at seam X≈−125.5: (Y,Z)=(-190,65) grip 11.0/10.0 mm; (-275,-45) grip 7.3/7.3 mm
+  - K24↔K6  at seam X≈−125.5: (-245,300) and (-200,300) grip 9.0/8.9 mm
+- **Colour-interface pegs** (11): Ø3.2 mm hole / Ø2.8 mm dowel, ~6 mm depth, placed only
+  where a colour split has enough thickness; each kept hole removed real material (verified
+  by intersection volume, >=35% of ideal). 11 of 11 colour interfaces accepted.
 
-Plate 3 (K30) is 251 mm wide — fits a 256 mm bed with ~2.5 mm to spare each
-side; keep the brim off or reduce it.
-
-## Glue-up pegs
-
-Four printed dowels connect the two structural seams. Each seam is a vertical
-plane at X≈−125 mm; two blind holes are drilled into each side and a dowel
-spans the 1–2 mm glue gap.
-
-* **Hole:** Ø4.2 mm, 10 mm deep (each side)
-* **Dowel:** Ø3.8 mm × 16 mm (0.2 mm radial clearance for glue)
-
-| Joint | Peg | Position (assembly X,Y,Z) | Grip L / R |
-|---|---|---|---|
-| K28↔K26 | P1 | (−125.5, −190, 65) | 11.0 / 10.0 mm |
-| K28↔K26 | P2 | (−125.0, −275, −45) | 7.3 / 7.3 mm |
-| K24↔K6  | P3 | (−125.5, −245, 300) | 9.0 / 8.9 mm |
-| K24↔K6  | P4 | (−125.5, −200, 300) | 9.0 / 8.9 mm |
-
-Holes and dowels are verified by boolean volume (≈240–250 mm³ removed per
-part), so each peg grips ≥7 mm of solid material on both sides.
-
-### Assembly order
-
-1. Print all 9 plates. The dowels print on plate 1 next to K32.
-2. Dry-fit the two halves of each joint, then glue a dowel into one side of
-   each hole pair.
-3. Join K28 + K26 (tower base halves) and K24 + K6, then stack the remaining
-   parts. The original model is designed to be screwed together; the dowels
-   replace the screws at the two seams that carry the most load.
+`dist/stls/dowels/Dowels.stl` contains 15 dowels total (4 structural + 11 colour-interface),
+laid flat for printing. Print dowels in red (or any filament).
 
 ## Files
 
-* `tower_final.3mf` — the finished multi-plate project (Bambu Studio 2.8.x).
-* `stls/<colour>/<Part>.stl` — one single-colour STL per part, already in
-  print orientation, centred with base at Z=0, for printer-independent slicers.
-* `stls/red/Dowels.stl` — the four dowels as one printable strip.
-* `tower_extracted.png` — source (multicolour) vs the 9 extracted single-colour
-  parts, with the chosen print colour labelled on each.
+* `dist/stls/<colour>/<Part>_<colour>.stl` — one single-colour STL per piece, in
+  original print orientation, centred with base at Z=0.
+* `dist/stls/dowels/Dowels.stl` — all dowels.
+* `dist/tower_color_preserved.png` — original (per-triangle paint) vs reassembled
+  colour-bisected single-colour solids (colour-preservation proof).
+* `dist/tower_multicolor_split.png` — the bisected pieces shown per part.
+* `bisect_colors.py` / `bisect_all.py` — volume bisection (nearest painted region -> marching cubes).
+* `finalize_split.py` / `peglib.py` — peg placement, hole validation, final STL export.
+* `render_compare.py` / `render_split.py` / `verify_split.py` — renders and verification.
+* `analysis.py` — canonical part/object mapping and source loader.
 
 ## Rebuild
 
-```
-.venv/bin/python make_pegs.py      # drill holes + build dowels -> build/drilled.pkl
-.venv/bin/python finalize.py       # -> build/tower_final.3mf
-.venv/bin/python export_stls.py    # -> build/stls/<colour>/*.stl
-.venv/bin/python verify.py         # mesh + plate/colour validation
-.venv/bin/python render_extract.py # -> dist/tower_extracted.png
+Requires the source 3MF unzipped to `inspect/extracted/` (see `analysis.py`) and a venv
+with `trimesh numpy scipy scikit-image manifold3d pillow`.
+
+```sh
+.venv/bin/python bisect_all.py      # -> build/bisect.pkl (volume bisection)
+.venv/bin/python make_pegs.py       # structural peg locations -> build/drilled.pkl
+prlimit --as=3221225472 --data=3221225472 .venv/bin/python finalize_split.py  # holes + STLs
+.venv/bin/python verify_split.py
+.venv/bin/python render_compare.py  # -> dist/tower_color_preserved.png
+.venv/bin/python render_split.py    # -> dist/tower_multicolor_split.png
 ```
 
-The source `.3mf` must be unzipped at `inspect/extracted/` (see `analysis.py`).
+Note: run `finalize_split.py` with a ~3 GB RAM cap (`prlimit --as/--data=3G`) — the
+boolean operations are memory-hungry and can OOM-kill the host otherwise.
+
+## Notes / safety
+
+- Units are millimetres.
+- This is a child toy (Tonie tower). Glue joints fully and verify dowels are seated; keep
+  small loose dowels away from children until glued. Printed plastic is not a certified toy
+  material — use at your own discretion.
+- The earlier dominant-colour (per-part) export is superseded by this bisection for exact
+  colour preservation; it remains in git history (`0e8c973`).
+- Provenance: derived from the "Paw Patrol Turm Tonie zum Schrauben Bambu" 3MF (source
+  file noted above); only Reed-generated bisected meshes/STLs are committed here.

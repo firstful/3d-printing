@@ -28,15 +28,23 @@ def thickness(mesh, origin, direction, maxd=80):
 
 
 def interface_seeds(A, B, tol=1.2, sep=25, max_cand=12):
-    verts = A.vertices
-    if len(verts) > 6000:
-        verts = verts[np.random.default_rng(0).choice(len(verts), 6000, replace=False)]
-    pts, dist, _ = trimesh.proximity.closest_point(B, verts)
+    # Sample both surfaces; use KDTree to find near-interface points (avoids
+    # trimesh.proximity.closest_point, which allocates a huge (n_faces*n_pts,3) array).
+    rng = np.random.default_rng(0)
+    n = 3000
+    va = A.vertices
+    vb = B.vertices
+    if len(va) > n:
+        va = va[rng.choice(len(va), n, replace=False)]
+    if len(vb) > n:
+        vb = vb[rng.choice(len(vb), n, replace=False)]
+    from scipy.spatial import cKDTree
+    tb = cKDTree(vb)
+    dist, _ = tb.query(va, k=1, workers=1)
     idx = np.where(dist < dist.min() + tol)[0]
-    P = verts[idx]
+    P = va[idx]
     if len(P) < 8:
         return []
-    from scipy.spatial import cKDTree
     t = cKDTree(P)
     dens = np.array([len(t.query_ball_point(p, 10.0)) for p in P])
     out = []
