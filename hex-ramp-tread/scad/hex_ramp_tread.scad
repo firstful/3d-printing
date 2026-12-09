@@ -5,6 +5,8 @@
 //  tread planks running parallel to the line through the 3 hex centres
 //  (along Z), spaced across X with open gaps. No solid/base plate below the
 //  treads — the treads are the sole connection between pillars.
+//  Peg bottom is parallel to peg top (both follow ramp slope). Treads have a
+//  slight trapezoidal profile (wider at bottom).
 //
 //  Measured reference (ramp_half_hex.stl, 57-hole revision)
 //    hole            15.86 mm across flats, vertical through-bore
@@ -33,7 +35,8 @@ span      = hole_pitch * 2;  // 45.72 mm between outer hole centres
 // Each tread is a sloped plank running PARALLEL to the line through the 3 hex
 // centres (i.e. along Z), spaced across X. Open gaps between planks.
 tread_h     = 2.2;      // tread thickness above the ramp surface
-tread_w     = 2.4;      // plank width across X
+tread_w_bot = 2.4;      // plank width across X at bottom (against ramp surface)
+tread_w_top = 1.6;      // plank width across X at top (slight trapezoid, bigger on bottom)
 tread_pitch = 3.9;      // centre-to-centre across X
 n_treads    = 5;        // number of planks across width
 
@@ -45,32 +48,39 @@ module hex2d(af) {
     polygon([for (k = [0:5]) [R * cos(60 * k), R * sin(60 * k)]]);
 }
 
-// hex peg (pillar): flat bottom at -len, sloped top mating the ramp surface.
-// No flat base plate - the peg just rises to the slope; treads sit on top.
+// hex peg (pillar): bottom and top BOTH parallel to the ramp slope.
+// Constant depth `len` everywhere. No flat/base plate; treads sit on top.
 module hex_peg(af, len) {
     w = af;
     difference() {
-        translate([0, -len, 0]) rotate([-90, 0, 0])
-            linear_extrude(height = len + 10) hex2d(af);
+        // oversize hex prism
+        translate([0, -len - 5, 0]) rotate([-90, 0, 0])
+            linear_extrude(height = len + 15) hex2d(af);
         // cut top to ramp slope (+0.2mm overlap into treads for clean union)
         translate([-w, 0.2, -w])
             linear_extrude(height = 2*w)
             polygon([[-1,-20],[2*w+1,-20],[2*w+1, slope*(2*w+1)],[-1, slope*(-1)]]);
+        // cut bottom parallel to ramp slope, `len` below the top surface
+        translate([-w, -len, -w])
+            linear_extrude(height = 2*w)
+            polygon([[-1, slope*(-1) - 20],[2*w+1, slope*(2*w+1) - 20],
+                     [2*w+1, -20],[-1, -20]]);
     }
 }
 
 // one sloped tread plank: runs along Z (parallel to the 3-hex-centre line),
 // sits on the ramp surface, and extends up by tread_h. Planks are spaced
-// across X with open gaps between them.
+// across X with open gaps between them. Trapezoidal cross-section: wider at
+// the bottom for strength/printability, narrower at the top.
 module tread(xc) {
-    x0 = xc - tread_w/2;
-    x1 = xc + tread_w/2;
+    x0b = xc - tread_w_bot/2;  x1b = xc + tread_w_bot/2;  // bottom (on surface)
+    x0t = xc - tread_w_top/2;  x1t = xc + tread_w_top/2;  // top
     zlen = span + hole_af + 2; // cover all three holes with a little margin
     pts = [
-        [x0, slope * x0],
-        [x1, slope * x1],
-        [x1, slope * x1 + tread_h],
-        [x0, slope * x0 + tread_h],
+        [x0b, slope * x0b],
+        [x1b, slope * x1b],
+        [x1t, slope * x1t + tread_h],
+        [x0t, slope * x0t + tread_h],
     ];
     translate([0, 0, -zlen/2])
         linear_extrude(height = zlen) polygon(pts);
@@ -91,9 +101,12 @@ module part() {
     }
 }
 
-// print: hex peg tips flat on the bed, ribs up
+// print: peg bottom flat on the bed. Since peg bottom is parallel to the ramp
+// slope, rotate the whole part by -theta so that sloped planes become level.
 module part_print() {
-    translate([0, peg_len, 0]) part();
+    translate([0, peg_len * cos(theta), 0])
+        rotate([0, 0, -theta])
+            part();
 }
 
 mode = "print";

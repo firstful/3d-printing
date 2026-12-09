@@ -11,10 +11,10 @@ treads — the planks are the sole connection between pillars.
 |---|---|
 | hole | 15.86 mm across flats, vertical through-bore |
 | peg | 15.56 mm AF → 0.15 mm/side (medium fit, same as the clip) |
-| peg depth | 2.5 mm nominal (sloped top; 1.23–3.77 mm local depth across width) |
+| peg depth | 2.5 mm constant (top and bottom both parallel to ramp slope) |
 | holes spanned | 3 in one column, 22.86 mm apart along Z → 45.72 mm c-c |
 | width | 19.5 mm (X) — adjacent columns are 19.8 mm apart, leaving ~0.3 mm total clearance so adjacent inserts just barely don't touch |
-| treads | 5 × 2.4 mm wide (X) × 2.2 mm tall planks, 3.9 mm pitch across X, running parallel to the hex-centre line (along Z); open gaps between; sloped to match 7.45° |
+| treads | 5 planks, 2.2 mm tall, 3.9 mm pitch across X, running parallel to the hex-centre line (along Z); slight trapezoid (2.4 mm bottom / 1.6 mm top); open gaps; sloped to match 7.45° |
 
 ### Pillar length / "works in all holes?"
 
@@ -36,7 +36,7 @@ so it fits the shallowest columns.
 
 ## Print
 
-STL is exported in print orientation: peg tips flat on the bed, treads up.
+STL is exported in print orientation: rotated so the sloped peg bottoms sit flat on the bed, treads up.
 
 | | |
 |---|---|
