@@ -1,0 +1,544 @@
+[
+  {
+    "object": "object_7",
+    "orig_vol": 165419.80232909427,
+    "baseline_rays": 0,
+    "weld": "welded V62->62",
+    "repair": "already_wt",
+    "parts": [
+      {
+        "color": "8",
+        "wt": true,
+        "bad": 0,
+        "vol": 129388.6423881441,
+        "cap_area": 2650.644408475185,
+        "ray_shorts": 0,
+        "faces": 56,
+        "file": "object_7__color_8.stl",
+        "choices": [
+          [
+            8,
+            "dp"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 36031.159940950165,
+        "cap_area": 2650.644408475185,
+        "ray_shorts": 0,
+        "faces": 76,
+        "file": "object_7__color_NONE.stl",
+        "choices": [
+          [
+            8,
+            "dp"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 165419.80232909427,
+    "diff": 0.0,
+    "pct": 0.0
+  },
+  {
+    "object": "object_6",
+    "orig_vol": 288824.693488109,
+    "baseline_rays": 0,
+    "weld": "welded V128->128",
+    "repair": "already_wt",
+    "parts": [
+      {
+        "color": "8",
+        "wt": true,
+        "bad": 0,
+        "vol": 155460.09108174875,
+        "cap_area": 8076.759764862715,
+        "ray_shorts": 0,
+        "faces": 100,
+        "file": "object_6__color_8.stl",
+        "choices": [
+          [
+            8,
+            "dp"
+          ],
+          [
+            8,
+            "dp"
+          ],
+          [
+            8,
+            "dp"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 133364.6024063603,
+        "cap_area": 8076.759764862715,
+        "ray_shorts": 15,
+        "faces": 188,
+        "file": "object_6__color_NONE.stl",
+        "choices": [
+          [
+            8,
+            "dp"
+          ],
+          [
+            8,
+            "dp"
+          ],
+          [
+            8,
+            "dp"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 288824.69348810904,
+    "diff": 5.820766091346741e-11,
+    "pct": 2.0153284059786888e-14
+  },
+  {
+    "object": "object_32",
+    "orig_vol": 258989.30854325302,
+    "baseline_rays": 0,
+    "weld": "welded V263->263",
+    "repair": "already_wt",
+    "parts": [
+      {
+        "color": "4",
+        "wt": true,
+        "bad": 0,
+        "vol": 15626.004237172854,
+        "cap_area": 232.4075806295056,
+        "ray_shorts": 0,
+        "faces": 188,
+        "file": "object_32__color_4.stl",
+        "choices": [
+          [
+            10,
+            "fan"
+          ],
+          [
+            6,
+            "fan"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 243363.30430608022,
+        "cap_area": 232.4075806295056,
+        "ray_shorts": 0,
+        "faces": 374,
+        "file": "object_32__color_NONE.stl",
+        "choices": [
+          [
+            10,
+            "fan"
+          ],
+          [
+            6,
+            "fan"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 258989.30854325308,
+    "diff": 5.820766091346741e-11,
+    "pct": 2.247492811223376e-14
+  },
+  {
+    "object": "object_41",
+    "orig_vol": 235380.27742961666,
+    "baseline_rays": 0,
+    "weld": "welded V261->261",
+    "repair": "already_wt",
+    "parts": [
+      {
+        "color": "4",
+        "wt": true,
+        "bad": 0,
+        "vol": 15625.24056415497,
+        "cap_area": 232.38740047816478,
+        "ray_shorts": 0,
+        "faces": 182,
+        "file": "object_41__color_4.stl",
+        "choices": [
+          [
+            10,
+            "dp"
+          ],
+          [
+            6,
+            "dp"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 219755.03686546165,
+        "cap_area": 232.38740047816478,
+        "ray_shorts": 0,
+        "faces": 368,
+        "file": "object_41__color_NONE.stl",
+        "choices": [
+          [
+            6,
+            "dp"
+          ],
+          [
+            10,
+            "dp"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 235380.2774296166,
+    "diff": -5.820766091346741e-11,
+    "pct": 2.4729200572411017e-14
+  },
+  {
+    "object": "object_46",
+    "orig_vol": 880862.0036017498,
+    "baseline_rays": 0,
+    "weld": "welded V500->499",
+    "repair": "already_wt",
+    "parts": [
+      {
+        "color": "0C",
+        "wt": true,
+        "bad": 0,
+        "vol": 38770.07313621297,
+        "cap_area": 8213.73316544534,
+        "ray_shorts": 3,
+        "faces": 42,
+        "file": "object_46__color_0C.stl",
+        "choices": [
+          [
+            17,
+            "fan"
+          ]
+        ]
+      },
+      {
+        "color": "8",
+        "wt": true,
+        "bad": 0,
+        "vol": 674158.8253505599,
+        "cap_area": 11526.023006533691,
+        "ray_shorts": 3,
+        "faces": 818,
+        "file": "object_46__color_8.stl",
+        "choices": [
+          [
+            4,
+            "fan"
+          ],
+          [
+            4,
+            "fan"
+          ],
+          [
+            15,
+            "fan"
+          ],
+          [
+            21,
+            "dp"
+          ],
+          [
+            8,
+            "dp"
+          ],
+          [
+            6,
+            "dp"
+          ],
+          [
+            6,
+            "dp"
+          ],
+          [
+            4,
+            "fan"
+          ],
+          [
+            6,
+            "dp"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 167933.10511497685,
+        "cap_area": 8332.076770961217,
+        "ray_shorts": 56,
+        "faces": 288,
+        "file": "object_46__color_NONE.stl",
+        "choices": [
+          [
+            4,
+            "fan"
+          ],
+          [
+            6,
+            "dp"
+          ],
+          [
+            6,
+            "dp"
+          ],
+          [
+            4,
+            "fan"
+          ],
+          [
+            21,
+            "dp"
+          ],
+          [
+            8,
+            "dp"
+          ],
+          [
+            4,
+            "fan"
+          ],
+          [
+            6,
+            "dp"
+          ],
+          [
+            8,
+            "fan"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 880862.0036017498,
+    "diff": 0.0,
+    "pct": 0.0
+  },
+  {
+    "object": "object_48",
+    "orig_vol": 811078.922057791,
+    "baseline_rays": 0,
+    "weld": "unwelded",
+    "repair": "repaired:drop_all_cand drop=[849, 850, 851, 852, 1915, 1916, 1917, 1918] fan_added=2",
+    "parts": [
+      {
+        "color": "0C",
+        "wt": true,
+        "bad": 0,
+        "vol": 36741.388911625494,
+        "cap_area": 8329.500373638115,
+        "ray_shorts": 1,
+        "faces": 46,
+        "file": "object_48__color_0C.stl",
+        "choices": [
+          [
+            19,
+            "fan"
+          ]
+        ]
+      },
+      {
+        "color": "8",
+        "wt": true,
+        "bad": 0,
+        "vol": 597571.5087864904,
+        "cap_area": 11054.128618697077,
+        "ray_shorts": 0,
+        "faces": 800,
+        "file": "object_48__color_8.stl",
+        "choices": [
+          [
+            44,
+            "dp"
+          ],
+          [
+            17,
+            "fan"
+          ],
+          [
+            15,
+            "dp"
+          ],
+          [
+            4,
+            "dp"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 176766.02435967498,
+        "cap_area": 7881.757894981644,
+        "ray_shorts": 70,
+        "faces": 15054,
+        "file": "object_48__color_NONE.stl",
+        "choices": [
+          [
+            15,
+            "dp"
+          ],
+          [
+            44,
+            "dp"
+          ],
+          [
+            4,
+            "fan"
+          ],
+          [
+            4,
+            "dp"
+          ],
+          [
+            6,
+            "fan"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 811078.9220577909,
+    "diff": -1.1641532182693481e-10,
+    "pct": 1.4353143530296303e-14
+  },
+  {
+    "object": "object_43",
+    "orig_vol": 507750.5486867546,
+    "baseline_rays": 1664,
+    "weld": "unwelded",
+    "repair": "already_wt",
+    "parts": [
+      {
+        "color": "4",
+        "wt": true,
+        "bad": 0,
+        "vol": 311787.3140037185,
+        "cap_area": 17994.498557869556,
+        "ray_shorts": 1997,
+        "faces": 3528,
+        "file": "object_43__color_4.stl",
+        "choices": [
+          [
+            160,
+            "dp"
+          ],
+          [
+            124,
+            "dp"
+          ],
+          [
+            20,
+            "dp"
+          ],
+          [
+            6,
+            "fan"
+          ],
+          [
+            37,
+            "fan"
+          ],
+          [
+            80,
+            "fan"
+          ]
+        ]
+      },
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 195963.2346830361,
+        "cap_area": 17994.498557869552,
+        "ray_shorts": 642,
+        "faces": 1804,
+        "file": "object_43__color_NONE.stl",
+        "choices": [
+          [
+            124,
+            "dp"
+          ],
+          [
+            160,
+            "dp"
+          ],
+          [
+            20,
+            "dp"
+          ],
+          [
+            6,
+            "fan"
+          ],
+          [
+            80,
+            "fan"
+          ],
+          [
+            37,
+            "fan"
+          ]
+        ]
+      }
+    ],
+    "sum_vol": 507750.5486867546,
+    "diff": 0.0,
+    "pct": 0.0
+  },
+  {
+    "object": "object_8",
+    "orig_vol": 1036013.086889357,
+    "baseline_rays": 0,
+    "weld": "welded V2049->2043",
+    "mode": "single",
+    "parts": [
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 1036013.086889357,
+        "cap_area": 0.0,
+        "ray_shorts": 0,
+        "faces": 4082,
+        "file": "object_8__NONE.stl"
+      }
+    ]
+  },
+  {
+    "object": "object_9",
+    "orig_vol": 1060343.6589488867,
+    "baseline_rays": 0,
+    "weld": "welded V1974->1970",
+    "mode": "single",
+    "parts": [
+      {
+        "color": "NONE",
+        "wt": true,
+        "bad": 0,
+        "vol": 1060343.6589488867,
+        "cap_area": 0.0,
+        "ray_shorts": 0,
+        "faces": 3936,
+        "file": "object_9__NONE.stl"
+      }
+    ]
+  }
+]
